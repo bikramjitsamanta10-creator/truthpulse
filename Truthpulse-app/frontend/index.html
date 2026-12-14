@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruthPulse // Verification HUD</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="hud-grid"></div>
+
+  <main class="app-shell">
+    <header class="hud-header chamfer-panel">
+      <div class="brand">
+        <span class="pulse-dot"></span>
+        <div>
+          <div class="brand-title-row">
+            <h1>TRUTHPULSE</h1>
+            <span class="tag">MULTI-STAGE VERIFIER</span>
+          </div>
+          <p class="subtitle">Fact-check lookup + live grounding + framing style telemetry</p>
+        </div>
+      </div>
+
+      <div class="quota-box">
+        <div class="quota-meta">
+          <span id="planBadge" class="badge">FREE TIER</span>
+          <span id="quotaText">0 / 15 used</span>
+        </div>
+        <div class="quota-bar">
+          <div id="quotaFill" class="quota-fill"></div>
+        </div>
+        <div class="pro-row">
+          <input id="proKeyInput" type="password" placeholder="Optional Pro code..." autocomplete="off" />
+          <button id="applyProBtn" type="button" class="btn-ghost chamfer-btn">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel chamfer-panel">
+      <div class="panel-top">
+        <span>CLAIM / HEADLINE INPUT</span>
+        <span id="charCount">0 chars</span>
+      </div>
+
+      <textarea
+        id="claimInput"
+        rows="4"
+        placeholder="Paste a news headline, social media claim, or statement to inspect..."
+      ></textarea>
+
+      <div class="preset-bar">
+        <span class="preset-label">QUICK TESTS:</span>
+        <button
+          type="button"
+          class="preset-chip"
+          data-claim="The sun rises in the east and sets in the west."
+        >
+          Literal Edge Case
+        </button>
+        <button
+          type="button"
+          class="preset-chip"
+          data-claim="SHOCKING BREAKTHROUGH REVEALED!! Secret cure hidden from everyone forever!"
+        >
+          Sensational Framing
+        </button>
+        <button
+          type="button"
+          class="preset-chip"
+          data-claim="The World Health Organization publishes annual global health reports on its official site."
+        >
+          Neutral Claim
+        </button>
+      </div>
+
+      <div class="actions">
+        <button id="clearBtn" type="button" class="btn-ghost chamfer-btn">Clear</button>
+        <button id="analyzeBtn" type="button" class="btn-primary chamfer-btn">Run Analysis</button>
+      </div>
+
+      <div id="statusBanner" class="status-banner hidden"></div>
+    </section>
+
+    <section id="resultPanel" class="panel chamfer-panel result-panel hidden">
+      <div class="result-header">
+        <div>
+          <span class="eyebrow">VERIFICATION OUTPUT</span>
+          <div class="verdict-row">
+            <span id="verdictPill" class="verdict-pill">UNVERIFIED</span>
+            <span id="sourceBadge" class="source-badge">MODE: --</span>
+          </div>
+        </div>
+        <span id="cleanedPreview" class="cleaned-preview"></span>
+      </div>
+
+      <div class="result-grid">
+        <article class="sub-card chamfer-subcard">
+          <h3>Claim &amp; Evidence Summary</h3>
+          <p id="summaryText" class="summary-text"></p>
+          <div class="sources-block">
+            <h4>Sources &amp; Fact-Checks</h4>
+            <ul id="sourcesList" class="sources-list"></ul>
+          </div>
+        </article>
+
+        <article class="sub-card chamfer-subcard">
+          <h3>Framing / Style Signal (NLP)</h3>
+          <p class="honesty-note">
+            Measures phrasing and word weights only—not whether a real-world event occurred.
+          </p>
+          <div class="style-verdict-line">
+            <span id="styleVerdict" class="style-badge">--</span>
+            <span id="styleProbs" class="style-probs"></span>
+          </div>
+          <div class="triggers-wrap">
+            <div>
+              <span class="trigger-heading rose-text">Sensational / Negative Weights</span>
+              <div id="fakeTriggers" class="chip-list"></div>
+            </div>
+            <div>
+              <span class="trigger-heading emerald-text">Neutral / Positive Weights</span>
+              <div id="realTriggers" class="chip-list"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <details class="raw-json-wrap">
+        <summary>Inspect Raw JSON Payload</summary>
+        <pre id="resultBody" class="result-body"></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
