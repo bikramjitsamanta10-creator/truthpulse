@@ -1,4 +1,7 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE =
+  window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+    ? "http://127.0.0.1:8000"
+    : window.location.origin;
 
 const claimInput = document.getElementById("claimInput");
 const charCount = document.getElementById("charCount");
@@ -169,7 +172,7 @@ async function refreshQuota() {
     const res = await fetch(`${API_BASE}/quota`, { headers: authHeaders() });
     if (res.ok) updateQuotaUI(await res.json());
   } catch {
-    setStatus("Backend unreachable at http://127.0.0.1:8000 — keep Uvicorn running.", true);
+    setStatus(`Backend unreachable at ${API_BASE} — check server status.`, true);
   }
 }
 
