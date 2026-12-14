@@ -50,7 +50,7 @@ def get_client_key(request: Request) -> str:
 
 
 def is_pro_user(pro_code: str | None) -> bool:
-    expected = os.getenv("PRO_ACCESS_CODE", "TRUTHPULSE-PRO").strip()
+    expected = os.getenv("PRO_ACCESS_CODE", "").strip()
     return bool(pro_code and pro_code.strip() == expected)
 
 
