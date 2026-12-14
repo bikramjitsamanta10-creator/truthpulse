@@ -4,10 +4,12 @@ from datetime import date
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request, Header
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from verifier import run_full_analysis
 
 DB_PATH = Path(__file__).resolve().parent / "truthpulse.db"
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 FREE_DAILY_LIMIT = 15
 PRO_DAILY_LIMIT = 100
 
@@ -115,4 +117,8 @@ async def analyze(
     else:
         new_used = increment_usage(client_key)
     result["quota"] = {"plan": "pro" if pro else "free", "used": new_used, "limit": limit}
-    return result 
+    return result
+
+
+if FRONTEND_DIR.exists():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
